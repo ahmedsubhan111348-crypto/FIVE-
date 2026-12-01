@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
+import { ThemeMode } from '../hooks/useTheme';
+
+interface CursorGlowProps {
+  theme: ThemeMode;
+}
 
 /**
  * Subtle cursor-following ambient warm glow for desktop pointer devices.
- * Automatically disabled on touch viewports and reduced-motion preferences.
+ * Adapts lighting automatically between Night Mode and Luxury White Mode.
  */
-export function CursorGlow() {
+export function CursorGlow({ theme }: CursorGlowProps) {
   const prefersReducedMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
 
@@ -40,7 +45,9 @@ export function CursorGlow() {
         x: springX,
         y: springY,
         background:
-          'radial-gradient(circle, rgba(255,100,31,0.11) 0%, rgba(229,27,22,0.06) 42%, transparent 72%)',
+          theme === 'dark'
+            ? 'radial-gradient(circle, rgba(255,100,31,0.12) 0%, rgba(229,27,22,0.06) 42%, transparent 72%)'
+            : 'radial-gradient(circle, rgba(255,100,31,0.12) 0%, rgba(233,199,140,0.16) 44%, transparent 72%)',
       }}
       className="pointer-events-none fixed top-0 left-0 z-[5] w-[440px] h-[440px] rounded-full blur-2xl"
     />

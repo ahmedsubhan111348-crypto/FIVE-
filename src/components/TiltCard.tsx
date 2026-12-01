@@ -62,7 +62,7 @@ export function TiltCard({ children, className = '', delay = 0 }: TiltCardProps)
           className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
           style={{
             opacity: tilt.hovered ? 1 : 0,
-            background: `radial-gradient(360px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(245,213,138,0.14), rgba(255,255,255,0.04) 40%, transparent 70%)`,
+            background: `radial-gradient(360px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,0.22), rgba(233,199,140,0.12) 42%, transparent 72%)`,
           }}
         />
       )}

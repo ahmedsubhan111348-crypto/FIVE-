@@ -16,9 +16,9 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
   const signatureCollection = MENU_ITEMS.filter((item) => item.badge !== undefined);
 
   return (
-    <section className="relative py-24 sm:py-32 bg-[#080808] border-t border-white/8 overflow-hidden">
+    <section className="relative py-24 sm:py-32 bg-white dark:bg-[#080808] border-t border-[#E9C78C]/35 dark:border-white/8 overflow-hidden transition-colors duration-500">
       <div
-        className="pointer-events-none absolute bottom-1/4 right-0 w-[440px] h-[440px] rounded-full blur-[160px] opacity-25"
+        className="pointer-events-none hidden dark:block absolute bottom-1/4 right-0 w-[440px] h-[440px] rounded-full blur-[160px] opacity-25"
         style={{ background: 'radial-gradient(circle, rgba(72,11,11,0.8) 0%, transparent 72%)' }}
         aria-hidden="true"
       />
@@ -28,40 +28,40 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#FFB52E]">
+              <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E51B16] dark:text-[#FFB52E]">
                 OUR SIGNATURE COLLECTION
               </span>
-              <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-none text-white">
+              <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-none text-[#171717] dark:text-white transition-colors duration-500">
                 MOST REQUESTED CLASSICS
               </h2>
             </div>
-            <p className="text-sm text-zinc-400">One-tap add for our three flagship crowd favorites.</p>
+            <p className="text-sm text-[#686868] dark:text-[#C8C8C8] transition-colors duration-500">
+              One-tap add for our three flagship crowd favorites.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {signatureCollection.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-4 p-4 rounded-2xl liquid-glass-card liquid-shine hover:border-[#FFB52E]/45 transition-colors"
+                className="flex items-center justify-between gap-4 p-4 rounded-2xl liquid-glass-card liquid-shine hover:border-[#FF641F]/50 dark:hover:border-[#FFB52E]/45 transition-colors"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  {item.image && (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/10"
-                    />
-                  )}
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#E9C78C]/40 dark:border-white/10"
+                  />
                   <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold tracking-[0.16em] text-[#FFB52E]">
+                    <span className="text-[10px] font-extrabold tracking-[0.16em] text-[#E51B16] dark:text-[#FFB52E]">
                       {item.badge}
                     </span>
-                    <h3 className="text-sm sm:text-base font-semibold text-white truncate">
+                    <h3 className="text-sm sm:text-base font-semibold text-[#171717] dark:text-white truncate transition-colors duration-500">
                       {item.name}
                     </h3>
-                    <p className="text-sm font-bold text-[#F5D58A] tabular-nums mt-0.5">
+                    <p className="text-sm font-bold text-[#FF641F] dark:text-[#E9C78C] tabular-nums mt-0.5">
                       {RESTAURANT_CONFIG.currency} {item.price}
                     </p>
                   </div>
@@ -71,7 +71,7 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
                   type="button"
                   onClick={() => onQuickAdd(item)}
                   aria-label={`Add ${item.name} to cart`}
-                  className="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-white hover:bg-gradient-to-r hover:from-[#E51B16] hover:to-[#FF641F] hover:border-transparent transition-all shrink-0 cursor-pointer"
+                  className="w-10 h-10 rounded-xl bg-[#FFF0E5] dark:bg-white/[0.08] border border-[#E9C78C]/60 dark:border-white/15 flex items-center justify-center text-[#171717] dark:text-white hover:bg-gradient-to-r hover:from-[#E51B16] hover:to-[#FF641F] hover:text-white hover:border-transparent transition-all shrink-0 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -83,10 +83,10 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
         {/* Customer Testimonials */}
         <div>
           <div className="mb-10">
-            <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#FFB52E]">
+            <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E51B16] dark:text-[#FFB52E]">
               VERIFIED CRAVINGS
             </span>
-            <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-none text-white">
+            <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-none text-[#171717] dark:text-white transition-colors duration-500">
               GUEST STORIES
             </h2>
           </div>
@@ -103,25 +103,29 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <div className="flex items-center gap-1 text-[#FFB52E]" aria-label="5 out of 5 stars">
+                    <div className="flex items-center gap-1 text-[#FF641F] dark:text-[#FFB52E]" aria-label="5 out of 5 stars">
                       {Array.from({ length: 5 }).map((_, starIdx) => (
                         <Star key={starIdx} className="w-4 h-4 fill-current" aria-hidden="true" />
                       ))}
                     </div>
-                    <Quote className="w-5 h-5 text-white/15" aria-hidden="true" />
+                    <Quote className="w-5 h-5 text-[#E9C78C] dark:text-white/15" aria-hidden="true" />
                   </div>
 
-                  <p className="text-sm sm:text-base text-zinc-200 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#171717]/90 dark:text-[#C8C8C8] leading-relaxed transition-colors duration-500">
                     “{t.quote}”
                   </p>
                 </div>
 
-                <footer className="mt-6 pt-4 border-t border-white/10">
-                  <div className="text-sm font-semibold text-white">{t.customerName}</div>
-                  <div className="text-xs text-zinc-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                <footer className="mt-6 pt-4 border-t border-[#171717]/10 dark:border-white/10">
+                  <div className="text-sm font-semibold text-[#171717] dark:text-white transition-colors duration-500">
+                    {t.customerName}
+                  </div>
+                  <div className="text-xs text-[#686868] dark:text-[#C8C8C8]/80 mt-0.5 flex flex-wrap items-center gap-1.5">
                     <span>{t.context}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#F5D58A]">{t.orderedItem}</span>
+                    <span className="text-[#E51B16] dark:text-[#FFB52E] font-medium">
+                      {t.orderedItem}
+                    </span>
                   </div>
                 </footer>
               </motion.blockquote>
@@ -132,13 +136,13 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
         {/* Frequently Asked Questions */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#FFB52E]">
+            <span className="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E51B16] dark:text-[#FFB52E]">
               NEED TO KNOW
             </span>
-            <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[0.98] text-white [text-wrap:balance]">
+            <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[0.98] text-[#171717] dark:text-white [text-wrap:balance] transition-colors duration-500">
               FREQUENTLY ASKED QUESTIONS
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#686868] dark:text-[#C8C8C8] leading-relaxed transition-colors duration-500">
               Quick answers on combos, sharing packs, spice customization, and direct WhatsApp ordering.
             </p>
           </div>
@@ -155,13 +159,13 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
                   >
-                    <span className="text-base sm:text-lg font-semibold text-white">
+                    <span className="text-base sm:text-lg font-semibold text-[#171717] dark:text-white transition-colors duration-500">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#FFB52E] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#E51B16] dark:text-[#FFB52E] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -177,7 +181,7 @@ export function ExperienceSection({ onQuickAdd }: ExperienceSectionProps) {
                         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-zinc-300/85 leading-relaxed border-t border-white/8">
+                        <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#686868] dark:text-[#C8C8C8] leading-relaxed border-t border-[#171717]/8 dark:border-white/8">
                           {faq.answer}
                         </div>
                       </motion.div>

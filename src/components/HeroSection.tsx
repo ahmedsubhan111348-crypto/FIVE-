@@ -12,7 +12,7 @@ interface HeroSectionProps {
 const ANTI_GRAVITY_PARTICLES = [
   { left: '8%', top: '24%', size: 5, delay: '0s', color: '#FFB52E' },
   { left: '19%', top: '76%', size: 4, delay: '1.2s', color: '#FF641F' },
-  { left: '42%', top: '16%', size: 3, delay: '0.6s', color: '#F5D58A' },
+  { left: '42%', top: '16%', size: 4, delay: '0.6s', color: '#E9C78C' },
   { left: '54%', top: '82%', size: 5, delay: '2.1s', color: '#E51B16' },
   { left: '78%', top: '18%', size: 4, delay: '1.6s', color: '#FFB52E' },
   { left: '91%', top: '66%', size: 5, delay: '0.9s', color: '#FF641F' },
@@ -49,21 +49,21 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
-      className="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-[#080808]"
+      className="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-gradient-to-b from-white via-[#FFF9F5] to-[#FFF0E5] dark:from-[#080808] dark:via-[#080808] dark:to-[#15100F] transition-colors duration-500"
     >
-      {/* Layer 1: Deep Burgundy, Fire Red & Amber Gold Liquid Ambient Lighting */}
+      {/* Night Mode Dramatic Ambient Lighting */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.1, ease: 'easeOut' }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden dark:block"
         aria-hidden="true"
       >
         <div
           className="absolute -top-32 left-1/4 w-[680px] h-[680px] rounded-full blur-[150px] opacity-50 animate-fire-pulse"
           style={{
             background:
-              'radial-gradient(circle, rgba(229,27,22,0.45) 0%, rgba(72,11,11,0.55) 42%, transparent 74%)',
+              'radial-gradient(circle, rgba(229,27,22,0.45) 0%, rgba(72,11,11,0.6) 42%, transparent 74%)',
           }}
         />
         <div
@@ -76,7 +76,32 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
         />
       </motion.div>
 
-      {/* Weightless Floating Ember Particles */}
+      {/* Luxury White Mode Soft Peach & Champagne Natural Lighting */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.1, ease: 'easeOut' }}
+        className="pointer-events-none absolute inset-0 dark:hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute -top-24 left-1/4 w-[660px] h-[660px] rounded-full blur-[130px] opacity-85 animate-fire-pulse"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,225,207,0.95) 0%, rgba(233,199,140,0.45) 45%, transparent 74%)',
+          }}
+        />
+        <div
+          className="absolute bottom-[-10%] right-[4%] w-[560px] h-[560px] rounded-full blur-[130px] opacity-80 animate-fire-pulse"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,225,207,0.9) 0%, rgba(255,100,31,0.14) 48%, transparent 74%)',
+            animationDelay: '2.4s',
+          }}
+        />
+      </motion.div>
+
+      {/* Weightless Floating Ember / Gold Particles */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {ANTI_GRAVITY_PARTICLES.map((p, idx) => (
           <span
@@ -90,51 +115,48 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
               boxShadow: `0 0 14px ${p.color}`,
               animationDelay: p.delay,
             }}
-            className="absolute rounded-full animate-ember-float"
+            className="absolute rounded-full animate-ember-float opacity-70 dark:opacity-100"
           />
         ))}
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Staggered Brand & Headline Sequence */}
+          {/* Left Column: Brand & Cinematic Typography */}
           <motion.div
             style={prefersReducedMotion ? undefined : { y: textY }}
             className="lg:col-span-6 flex flex-col items-start text-left"
           >
-            {/* Step 2: Brand Name Reveal */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="inline-flex items-center gap-2.5 mb-5"
             >
-              <Flame className="w-4 h-4 text-[#FFB52E]" aria-hidden="true" />
-              <span className="text-xs sm:text-sm font-bold tracking-[0.26em] bg-gradient-to-r from-[#F5D58A] via-[#FFB52E] to-[#FF641F] bg-clip-text text-transparent">
+              <Flame className="w-4 h-4 text-[#E51B16] dark:text-[#FFB52E]" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-bold tracking-[0.26em] bg-gradient-to-r from-[#E51B16] via-[#FF641F] to-[#B8862D] dark:from-[#E9C78C] dark:via-[#FFB52E] dark:to-[#FF641F] bg-clip-text text-transparent">
                 FIVE FAST FOOD
               </span>
             </motion.div>
 
-            {/* Step 3: Cinematic Headline */}
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(3.35rem,6.9vw,6.15rem)] font-extrabold leading-[0.91] tracking-tight text-white [text-wrap:balance]"
+              className="font-display text-[clamp(3.35rem,6.9vw,6.15rem)] font-extrabold leading-[0.91] tracking-tight text-[#171717] dark:text-white [text-wrap:balance] transition-colors duration-500"
             >
               CRAVINGS{' '}
-              <span className="bg-gradient-to-r from-[#E51B16] via-[#FF641F] to-[#F5D58A] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#E51B16] via-[#FF641F] to-[#C98E2B] dark:to-[#FFB52E] bg-clip-text text-transparent">
                 DESERVE
               </span>{' '}
               THE BEST.
             </motion.h1>
 
-            {/* Supporting Brand Copy */}
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 text-lg sm:text-xl font-medium text-[#F5D58A]/95 tracking-wide"
+              className="mt-5 text-lg sm:text-xl font-semibold text-[#E51B16] dark:text-[#E9C78C] tracking-wide transition-colors duration-500"
             >
               Bold Flavours. Fresh Moments. Unforgettable Taste.
             </motion.p>
@@ -143,13 +165,13 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3 max-w-lg text-sm sm:text-base text-zinc-400 leading-relaxed"
+              className="mt-3 max-w-lg text-sm sm:text-base text-[#686868] dark:text-[#C8C8C8] leading-relaxed transition-colors duration-500"
             >
               Elevated fast-food craft—crunchy hand-breaded Zinger fillets, flame-seared Chapli
               patties, flaky Kabab Parathas, and molten cheddar Loaded Fries.
             </motion.p>
 
-            {/* Step 5: Magnetic Liquid Glass CTA Buttons */}
+            {/* Dual Magnetic Liquid Glass CTA Buttons */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -158,7 +180,7 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
             >
               <MagneticButton
                 onClick={onExploreMenu}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#E51B16] via-[#FF641F] to-[#E51B16] text-white text-sm sm:text-base font-bold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_12px_36px_rgba(229,27,22,0.5)] hover:shadow-[0_14px_44px_rgba(255,100,31,0.65)] transition-shadow whitespace-nowrap"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#E51B16] via-[#FF641F] to-[#E51B16] text-white text-sm sm:text-base font-bold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_14px_36px_rgba(229,27,22,0.35)] hover:shadow-[0_16px_44px_rgba(255,100,31,0.55)] transition-shadow whitespace-nowrap"
               >
                 <span>EXPLORE OUR MENU</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
@@ -166,9 +188,9 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
 
               <MagneticButton
                 onClick={onOrderNow}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl liquid-glass text-white text-sm sm:text-base font-semibold tracking-wide hover:border-[#FFB52E]/50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl liquid-glass text-[#171717] dark:text-white text-sm sm:text-base font-semibold tracking-wide hover:border-[#E51B16]/50 dark:hover:border-[#FFB52E]/50 transition-colors whitespace-nowrap"
               >
-                <ShoppingBag className="w-4 h-4 text-[#FFB52E]" aria-hidden="true" />
+                <ShoppingBag className="w-4 h-4 text-[#E51B16] dark:text-[#FFB52E]" aria-hidden="true" />
                 <span>ORDER NOW</span>
               </MagneticButton>
             </motion.div>
@@ -178,17 +200,19 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.68 }}
-              className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-zinc-400"
+              className="mt-10 pt-6 border-t border-[#171717]/10 dark:border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#686868] dark:text-[#C8C8C8] transition-colors duration-500"
             >
               <span>9 Crafted Combos & Sharing Boxes</span>
-              <span aria-hidden="true" className="text-zinc-600">·</span>
+              <span aria-hidden="true" className="opacity-40">·</span>
               <span>From Rs. 500</span>
-              <span aria-hidden="true" className="text-zinc-600">·</span>
-              <span className="text-[#F5D58A]">Instant WhatsApp Ordering</span>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <span className="text-[#E51B16] dark:text-[#FFB52E] font-medium">
+                Instant WhatsApp Ordering
+              </span>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Step 4 — Anti-Gravity 3D Exploded Burger Showcase */}
+          {/* Right Column: Anti-Gravity 3D Exploded Burger Showcase */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -196,24 +220,24 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
             style={prefersReducedMotion ? undefined : { y: burgerY }}
             className="lg:col-span-6 relative flex items-center justify-center"
           >
-            {/* Subtle Orbital Rings behind the floating burger */}
+            {/* Orbital Rings behind the floating burger */}
             <motion.div
               style={prefersReducedMotion ? undefined : { opacity: orbitOpacity }}
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              <div className="w-[84%] aspect-square rounded-full border border-[#FFB52E]/15 animate-slow-orbit" />
-              <div className="absolute w-[66%] aspect-square rounded-full border border-[#E51B16]/20" />
+              <div className="w-[86%] aspect-square rounded-full border border-[#E9C78C]/55 dark:border-[#FFB52E]/15 animate-slow-orbit" />
+              <div className="absolute w-[68%] aspect-square rounded-full border border-[#FF641F]/25 dark:border-[#E51B16]/25" />
               <div
-                className="absolute w-[72%] aspect-square rounded-full blur-3xl opacity-40"
+                className="absolute w-[74%] aspect-square rounded-full blur-3xl opacity-45 dark:opacity-40"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(255,100,31,0.45) 0%, rgba(72,11,11,0.5) 50%, transparent 75%)',
+                    'radial-gradient(circle, rgba(255,100,31,0.38) 0%, rgba(233,199,140,0.35) 50%, transparent 75%)',
                 }}
               />
             </motion.div>
 
-            {/* 3D Tilt & Anti-Gravity Levitating Burger Container */}
+            {/* 3D Tilt & Anti-Gravity Levitating Burger Aperture */}
             <motion.div
               animate={prefersReducedMotion ? undefined : { y: [0, -14, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -227,32 +251,36 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
                       transition: 'transform 0.2s ease-out',
                     }
               }
-              className="relative z-10 w-full max-w-[540px] aspect-square flex items-center justify-center"
+              className="relative z-10 w-full max-w-[500px] sm:max-w-[520px] aspect-square flex items-center justify-center"
             >
               {!imgError ? (
-                <div className="relative w-full h-full rounded-full overflow-hidden">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#080808] border border-[#E9C78C]/70 dark:border-[#FFB52E]/20 shadow-[0_32px_90px_rgba(72,11,11,0.22)] dark:shadow-[0_32px_90px_rgba(229,27,22,0.28)] transition-all duration-500">
                   <img
                     src={HERO_ANTIGRAVITY_BURGER}
                     alt="Exploded anti-gravity Five Fast Food crispy Zinger burger with melting cheddar and floating fries"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="w-full h-full object-contain scale-105 mix-blend-lighten drop-shadow-[0_32px_60px_rgba(229,27,22,0.35)]"
+                    className="w-full h-full object-contain scale-105 mix-blend-lighten"
                   />
-                  {/* Radial edge vignette so dark studio edges dissolve seamlessly into #080808 */}
+                  {/* Sculpted vignette dissolving studio edge cleanly */}
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        'radial-gradient(circle, transparent 54%, rgba(8,8,8,0.85) 82%, #080808 98%)',
+                        'radial-gradient(circle, transparent 55%, rgba(8,8,8,0.72) 84%, #080808 98%)',
                     }}
                     aria-hidden="true"
                   />
                 </div>
               ) : (
                 <div className="w-4/5 aspect-square rounded-3xl liquid-glass flex flex-col items-center justify-center p-8 text-center">
-                  <Flame className="w-12 h-12 text-[#FFB52E] mb-3" />
-                  <p className="font-display text-3xl font-bold text-white">FIVE FAST FOOD</p>
-                  <p className="text-sm text-zinc-400 mt-1">Cravings Deserve The Best</p>
+                  <Flame className="w-12 h-12 text-[#E51B16] dark:text-[#FFB52E] mb-3" />
+                  <p className="font-display text-3xl font-bold text-[#171717] dark:text-white">
+                    FIVE FAST FOOD
+                  </p>
+                  <p className="text-sm text-[#686868] dark:text-[#C8C8C8] mt-1">
+                    Cravings Deserve The Best
+                  </p>
                 </div>
               )}
             </motion.div>
@@ -274,14 +302,18 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
                 src="/src/assets/images/menu_zinger_burger_combo_1796128678192.jpg"
                 alt="Zinger Burger Combo"
                 referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/15"
+                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#E9C78C]/50 dark:border-white/15"
               />
               <div>
-                <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#FFB52E]">
+                <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#E51B16] dark:text-[#FFB52E]">
                   BEST SELLER
                 </p>
-                <p className="text-sm font-semibold text-white whitespace-nowrap">Zinger + Fries + Drink</p>
-                <p className="text-xs font-bold text-[#F5D58A] tabular-nums">Rs. 500</p>
+                <p className="text-sm font-semibold text-[#171717] dark:text-white whitespace-nowrap">
+                  Zinger + Fries + Drink
+                </p>
+                <p className="text-xs font-bold text-[#FF641F] dark:text-[#E9C78C] tabular-nums">
+                  Rs. 500
+                </p>
               </div>
             </motion.div>
 
@@ -302,14 +334,18 @@ export function HeroSection({ onExploreMenu, onOrderNow }: HeroSectionProps) {
                 src="/src/assets/images/menu_five_special_combo_1796128677998.jpg"
                 alt="Five Special Burger Combo"
                 referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/15"
+                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#E9C78C]/50 dark:border-white/15"
               />
               <div>
                 <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#FF641F]">
                   OUR SPECIAL
                 </p>
-                <p className="text-sm font-semibold text-white whitespace-nowrap">Five Special Combo</p>
-                <p className="text-xs font-bold text-[#F5D58A] tabular-nums">Rs. 600</p>
+                <p className="text-sm font-semibold text-[#171717] dark:text-white whitespace-nowrap">
+                  Five Special Combo
+                </p>
+                <p className="text-xs font-bold text-[#E51B16] dark:text-[#E9C78C] tabular-nums">
+                  Rs. 600
+                </p>
               </div>
             </motion.div>
           </motion.div>
