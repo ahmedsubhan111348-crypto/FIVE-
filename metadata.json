@@ -1,0 +1,8 @@
+{
+  "name": "FIVE FAST FOOD",
+  "description": "Cravings Deserve the Best. Luxury fast food featuring crispy Zinger burgers, Five Special combos, loaded fries, and flaky kabab parathas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
